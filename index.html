@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Path Finder</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Robot Path Finder</h1>
+        <p>Belajar berpikir komputasional melalui tantangan pencarian jalur!</p>
+    </header>
+    <main>
+        <div id="game-container">
+            <canvas id="gameCanvas" width="300" height="300"></canvas>
+        </div>
+
+        <aside id="panel">
+            <div id="controls">
+                <button id="startButton">Mulai Level</button>
+                <button id="resetButton">Atur Ulang</button>
+            </div>
+
+            <div id="command-controls" class="hidden">
+                <h3>Perintah</h3>
+                <div class="cmd-buttons">
+                    <button id="cmdForward">Maju</button>
+                    <button id="cmdLeft">Belok Kiri</button>
+                    <button id="cmdRight">Belok Kanan</button>
+                    <button id="runButton">Jalankan</button>
+                    <button id="undoCommand">Undo</button> <!-- added -->
+                </div>
+                <ol id="commandList"></ol>
+                <button id="clearCommands">Hapus Perintah</button>
+            </div>
+
+            <div id="status">
+                <p id="message">Tekan "Mulai Level" untuk memulai.</p>
+            </div>
+        </aside>
+
+        <!-- tutorial dipindah ke kanan: sidebar + panel konten terpisah (rapi) -->
+        <aside id="right-tutorials" aria-label="Tutorial">
+            <h3 style="text-align:center">Tutorial</h3>
+
+            <div class="tutorial-wrap">
+              <nav class="tutorial-sidebar" role="tablist" aria-orientation="vertical">
+                <button class="t-btn active" data-target="decomposition" aria-selected="true">Penguraian</button>
+                <button class="t-btn" data-target="pattern">Pengenalan Pola</button>
+                <button class="t-btn" data-target="abstraction">Abstraksi</button>
+                <button class="t-btn" data-target="algo">Berpikir Algoritmis</button>
+              </nav>
+
+              <section class="tutorial-panel" role="region" aria-live="polite">
+                <div class="tutorial-content active" data-id="decomposition">
+                  <h4>Penguraian (Decomposition)</h4>
+                  <p><strong>Apa itu?</strong> Memecah masalah besar jadi langkah kecil yang jelas dan dapat diuji.</p>
+                  <p><strong>Cara cepat:</strong></p>
+                  <ol>
+                    <li>Tandai posisi robot & tujuan.</li>
+                    <li>Buat urutan sederhana: contoh "Maju, Maju, Belok Kanan".</li>
+                  </ol>
+                  <p class="tip">Tips: Tulis dulu di kertas, lalu masukkan ke game.</p>
+                </div>
+
+                <div class="tutorial-content" data-id="pattern">
+                  <h4>Pengenalan Pola</h4>
+                  <p><strong>Apa itu?</strong> Mencari pola gerakan yang efisien (mis. zig-zag, loop).</p>
+                  <p class="tip">Perhatikan langkah yang sering berhasil lalu ulangi polanya.</p>
+                </div>
+
+                <div class="tutorial-content" data-id="abstraction">
+                  <h4>Abstraksi</h4>
+                  <p><strong>Apa itu?</strong> Fokus pada robot, rintangan, dan tujuan; abaikan dekorasi.</p>
+                  <p class="tip">Gambar peta sederhana sebelum memasukkan perintah.</p>
+                </div>
+
+                <div class="tutorial-content" data-id="algo">
+                  <h4>Berpikir Algoritmis</h4>
+                  <p><strong>Apa itu?</strong> Menyusun instruksi berurutan, menguji, memperbaiki, lalu optimasi.</p>
+                  <ol>
+                    <li>Tulis prototype.</li>
+                    <li>Jalankan & debug.</li>
+                    <li>Optimalkan langkah bila bisa.</li>
+                  </ol>
+                </div>
+              </section>
+            </div>
+        </aside>
+    </main>
+
+    <!-- load scripts from js/ (relative to this index.html in src/) -->
+    <script src="js/utils.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+    (function(){
+      const buttons = document.querySelectorAll('#right-tutorials .t-btn');
+      const contents = document.querySelectorAll('#right-tutorials .tutorial-content');
+      const DURATION = 420;
+
+      function showContent(id){
+        const current = document.querySelector('#right-tutorials .tutorial-content.active');
+        const next = document.querySelector(`#right-tutorials .tutorial-content[data-id="${id}"]`);
+        if (!next || current === next) return;
+        current.classList.remove('active');
+        current.classList.add('exiting');
+        setTimeout(() => {
+          current.classList.remove('exiting');
+          next.classList.add('entering');
+          requestAnimationFrame(()=> requestAnimationFrame(()=> {
+            next.classList.add('active');
+            next.classList.remove('entering');
+          }));
+        }, DURATION * 0.45);
+      }
+
+      buttons.forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected','true');
+          showContent(btn.dataset.target);
+        });
+      });
+    })();
+    </script>
+</body>
+</html>

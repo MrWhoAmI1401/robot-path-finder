@@ -1,0 +1,27 @@
+{
+  "gridSize": {
+    "rows": 10,
+    "cols": 10
+  },
+  "startPosition": {
+    "x": 0,
+    "y": 0
+  },
+  "targetPosition": {
+    "x": 9,
+    "y": 9
+  },
+  "obstacles": [
+    { "x": 1, "y": 2 },
+    { "x": 2, "y": 2 },
+    { "x": 3, "y": 2 },
+    { "x": 4, "y": 5 },
+    { "x": 5, "y": 5 },
+    { "x": 6, "y": 5 },
+    { "x": 7, "y": 8 }
+  ],
+  "hints": [
+    "Try to find a path that avoids the obstacles.",
+    "Consider using different algorithms to see which one finds the path fastest."
+  ]
+}
