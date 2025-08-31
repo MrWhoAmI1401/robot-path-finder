@@ -1,0 +1,32 @@
+{
+  "gridSize": {
+    "rows": 5,
+    "cols": 5
+  },
+  "startPosition": {
+    "row": 0,
+    "col": 0
+  },
+  "targetPosition": {
+    "row": 4,
+    "col": 4
+  },
+  "obstacles": [
+    {
+      "row": 1,
+      "col": 1
+    },
+    {
+      "row": 1,
+      "col": 2
+    },
+    {
+      "row": 2,
+      "col": 1
+    },
+    {
+      "row": 3,
+      "col": 3
+    }
+  ]
+}

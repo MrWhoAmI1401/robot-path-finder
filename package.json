@@ -1,0 +1,26 @@
+{
+  "name": "robot-path-finder",
+  "version": "1.0.0",
+  "description": "A game aimed at teaching computational thinking through robot pathfinding.",
+  "main": "src/js/main.js",
+  "scripts": {
+    "start": "live-server src",
+    "test": "jest"
+  },
+  "keywords": [
+    "robot",
+    "pathfinder",
+    "computational thinking",
+    "education",
+    "game"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "p5": "^1.4.0",
+    "phaser": "^3.55.2"
+  },
+  "devDependencies": {
+    "jest": "^27.0.6"
+  }
+}

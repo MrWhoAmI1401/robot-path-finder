@@ -1,0 +1,16 @@
+{
+  "name": "Robot Path Finder",
+  "short_name": "PathFinder",
+  "description": "A game designed to teach computational thinking through robot pathfinding challenges.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4CAF50",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
